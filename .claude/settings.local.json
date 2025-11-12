@@ -4,7 +4,9 @@
       "WebFetch(domain:uhmistrn.doh.gov.ph)",
       "WebFetch(domain:cdr.fhirlab.net)",
       "Bash(curl.exe -L -s \"https://uhmistrn.doh.gov.ph/oneiss/webservice/index.php?wsdl\")",
-      "Bash(curl.exe:*)"
+      "Bash(curl.exe:*)",
+      "Bash(test:*)",
+      "Bash(tree:*)"
     ],
     "deny": [],
     "ask": []
