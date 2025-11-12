@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      # Add other environment variables as needed
+      # - FHIR_BASE_URL=
+      # - ONEISS_WSDL_URL=
+      # - ONEISS_ENDPOINT_URL=
+      # - REFERENCE_TABLES_PATH=/app/reference-tables
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./reference-tables:/app/reference-tables
+    depends_on:
+      - redis
+      - db
+    command: npm run dev
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  db:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: oneiss_db
+      POSTGRES_USER: oneiss_user
+      POSTGRES_PASSWORD: oneiss_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  redis_data:
+  postgres_data:
